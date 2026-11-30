@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ras_art 가상 미술관</title>
+  <meta name="description" content="중학생을 위한 3D 가상 미술관: 명화를 감상하고 내 작품을 전시해요.">
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+    { "imports": { "three": "./vendor/three.module.min.js" } }
+  </script>
+</head>
+<body>
+  <canvas id="scene" aria-label="3D 미술관 화면"></canvas>
+
+  <!-- 상단 바 -->
+  <header class="hud-top">
+    <div class="room-name" id="roomName">명화관</div>
+    <nav class="menu">
+      <button type="button" id="btnUpload" class="primary">＋ 작품 올리기</button>
+      <button type="button" id="btnList">작품 목록</button>
+      <button type="button" id="btnNotes">감상 노트</button>
+      <button type="button" id="btnHelp" aria-label="도움말">?</button>
+    </nav>
+  </header>
+
+  <div class="crosshair" id="crosshair" hidden></div>
+  <div class="hint" id="hint" hidden></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- 모바일 조이스틱 -->
+  <div class="joystick" id="joystick" hidden><div class="knob" id="knob"></div></div>
+
+  <!-- 시작 화면 -->
+  <section class="overlay" id="intro">
+    <div class="card intro-card">
+      <h1>ras_art 가상 미술관</h1>
+      <p class="lead">전시관을 걸어 다니며 작품을 감상하고, 내가 만든 작품도 걸어 보세요.</p>
+      <div class="howto">
+        <div class="desk-only">
+          <h2>컴퓨터</h2>
+          <ul>
+            <li><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 또는 방향키: 이동</li>
+            <li>화면 클릭 후 마우스: 둘러보기 (<kbd>Esc</kbd>로 해제)</li>
+            <li>작품을 바라보고 클릭 또는 <kbd>E</kbd>: 감상하기</li>
+          </ul>
+        </div>
+        <div class="touch-only">
+          <h2>태블릿·휴대폰</h2>
+          <ul>
+            <li>화면 왼쪽을 끌기: 이동</li>
+            <li>화면 오른쪽을 끌기: 둘러보기</li>
+            <li>작품을 톡 누르기: 감상하기</li>
+          </ul>
+        </div>
+      </div>
+      <p class="small">✨ 표시가 있는 작품은 가까이 가면 <b>살아 움직여요</b>.</p>
+      <button type="button" id="btnEnter" class="primary big">입장하기</button>
+      <p class="small muted" id="loadStatus">전시관 준비 중…</p>
+    </div>
+  </section>
+
+  <!-- 작품 감상 패널 -->
+  <dialog id="artDialog" class="sheet">
+    <form method="dialog" class="sheet-head">
+      <h2 id="artTitle"></h2>
+      <button class="icon" aria-label="닫기">✕</button>
+    </form>
+    <div class="sheet-body art-layout">
+      <figure class="art-figure">
+        <img id="artImg" alt="">
+        <video id="artVideo" muted loop playsinline hidden></video>
+        <figcaption id="artMeta"></figcaption>
+      </figure>
+      <div class="art-info">
+        <p id="artDesc"></p>
+        <p class="point" id="artPoint"></p>
+        <h3>나의 감상 노트 <span class="muted small">(펠드먼의 감상 4단계)</span></h3>
+        <div class="steps" id="steps"></div>
+        <div class="row">
+          <button type="button" id="btnSaveNote" class="primary">감상 노트 저장</button>
+          <button type="button" id="btnDeleteWork" class="danger" hidden>이 작품 내리기</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- 작품 올리기 -->
+  <dialog id="uploadDialog" class="sheet narrow">
+    <form method="dialog" class="sheet-head">
+      <h2>내 작품 올리기</h2>
+      <button class="icon" aria-label="닫기">✕</button>
+    </form>
+    <form id="uploadForm" class="sheet-body form">
+      <label>작품 이미지 <span class="req">*</span>
+        <input type="file" name="image" accept="image/*" required>
+      </label>
+      <img id="uploadPreview" class="preview" alt="" hidden>
+      <label>작품 제목 <span class="req">*</span>
+        <input type="text" name="title" maxlength="30" required placeholder="예) 나의 꿈">
+      </label>
+      <label>작가 이름 (별명)
+        <input type="text" name="artist" maxlength="20" placeholder="예) 3반 별빛">
+        <span class="help">실명 대신 별명을 써 주세요.</span>
+      </label>
+      <label>작품 설명
+        <textarea name="description" maxlength="300" rows="3" placeholder="무엇을 표현했나요? 어떤 재료와 방법을 썼나요?"></textarea>
+      </label>
+      <label>✨ 살아나는 영상 (선택)
+        <input type="file" name="video" accept="video/mp4,video/webm,video/quicktime">
+        <span class="help">작품이 움직이는 3~10초 영상(20MB 이하)을 넣으면, 관람객이 가까이 갔을 때 그림이 영상으로 바뀌어요.</span>
+      </label>
+      <p class="notice">올린 작품은 <b>이 기기의 브라우저에만</b> 저장돼요. 다른 친구와 함께 보려면 ‘작품 목록 → 파일로 내보내기’로 선생님께 제출하세요.</p>
+      <div class="row">
+        <button type="submit" class="primary">전시실에 걸기</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- 작품 목록 -->
+  <dialog id="listDialog" class="sheet">
+    <form method="dialog" class="sheet-head">
+      <h2>작품 목록</h2>
+      <button class="icon" aria-label="닫기">✕</button>
+    </form>
+    <div class="sheet-body">
+      <p class="muted small">작품을 누르면 그 앞으로 이동해요.</p>
+      <h3>명화관</h3>
+      <ul class="thumbs" id="listMaster"></ul>
+      <h3>우리들의 전시실</h3>
+      <ul class="thumbs" id="listStudent"></ul>
+      <div class="row wrap">
+        <button type="button" id="btnExport">내 작품 파일로 내보내기</button>
+        <label class="button">작품 파일 불러오기
+          <input type="file" id="importFile" accept=".json,application/json" hidden>
+        </label>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- 감상 노트 모음 -->
+  <dialog id="notesDialog" class="sheet narrow">
+    <form method="dialog" class="sheet-head">
+      <h2>감상 노트 모음</h2>
+      <button class="icon" aria-label="닫기">✕</button>
+    </form>
+    <div class="sheet-body">
+      <label>이름(제출용)
+        <input type="text" id="noteOwner" maxlength="20" placeholder="예) 2학년 3반 12번">
+      </label>
+      <div id="notesList"></div>
+      <div class="row">
+        <button type="button" id="btnNotesDownload" class="primary">텍스트 파일로 저장</button>
+        <button type="button" id="btnNotesCopy">복사하기</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

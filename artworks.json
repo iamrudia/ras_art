@@ -1,0 +1,93 @@
+{
+  "masterpieces": [
+    {
+      "id": "starry-night",
+      "title": "별이 빛나는 밤",
+      "artist": "빈센트 반 고흐",
+      "year": "1889",
+      "museum": "뉴욕 현대미술관(MoMA)",
+      "movement": "후기 인상주의",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg/1280px-Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg",
+      "description": "고흐가 프랑스 생레미의 요양원에 머물 때, 창밖으로 보이던 새벽 풍경에 기억과 상상을 더해 그린 작품입니다. 소용돌이치는 하늘과 불꽃처럼 솟은 사이프러스 나무가 화면을 채웁니다.",
+      "point": "붓질의 방향을 따라가 보세요. 하늘과 마을의 붓질은 어떻게 다른가요?"
+    },
+    {
+      "id": "mona-lisa",
+      "title": "모나리자",
+      "artist": "레오나르도 다 빈치",
+      "year": "1503년경~1519년경",
+      "museum": "파리 루브르 박물관",
+      "movement": "르네상스",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Mona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF_retouched.jpg/1280px-Mona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF_retouched.jpg",
+      "description": "윤곽선을 안개처럼 부드럽게 번지게 하는 '스푸마토' 기법으로 그린 초상화입니다. 인물 뒤로 보이는 풍경은 멀어질수록 푸르고 흐릿하게 표현되어 깊이감을 줍니다.",
+      "point": "입가와 눈가를 가려 보면서 표정이 어떻게 달라 보이는지 살펴보세요."
+    },
+    {
+      "id": "great-wave",
+      "title": "가나가와 앞바다의 높은 파도 아래",
+      "artist": "가쓰시카 호쿠사이",
+      "year": "1831년경",
+      "museum": "목판화 연작 『후가쿠 36경』 중 한 점 (여러 미술관 소장)",
+      "movement": "우키요에(일본 목판화)",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Tsunami_by_hokusai_19th_century.jpg/1280px-Tsunami_by_hokusai_19th_century.jpg",
+      "description": "거대한 파도가 작은 배들을 덮치려는 순간을 담은 목판화입니다. 멀리 작게 보이는 후지산과 가까운 파도의 크기 대비가 극적인 긴장감을 만듭니다. 유럽 인상주의 화가들에게도 영향을 주었습니다.",
+      "point": "파도 끝의 모양이 무엇처럼 보이나요? 후지산은 어디에 있나요?"
+    },
+    {
+      "id": "the-scream",
+      "title": "절규",
+      "artist": "에드바르 뭉크",
+      "year": "1893",
+      "museum": "오슬로 노르웨이 국립미술관",
+      "movement": "표현주의",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Edvard_Munch%2C_1893%2C_The_Scream%2C_oil%2C_tempera_and_pastel_on_cardboard%2C_91_x_73_cm%2C_National_Gallery_of_Norway.jpg/1280px-Edvard_Munch%2C_1893%2C_The_Scream%2C_oil%2C_tempera_and_pastel_on_cardboard%2C_91_x_73_cm%2C_National_Gallery_of_Norway.jpg",
+      "description": "핏빛 하늘 아래 다리 위에서 귀를 막은 인물을 그린 작품입니다. 눈에 보이는 모습보다 마음속 불안과 감정을 강렬한 색과 휘어진 선으로 표현했습니다.",
+      "point": "곧은 선(다리 난간)과 휘어진 선(하늘, 인물)이 주는 느낌을 비교해 보세요."
+    },
+    {
+      "id": "pearl-earring",
+      "title": "진주 귀걸이를 한 소녀",
+      "artist": "요하네스 페르메이르",
+      "year": "1665년경",
+      "museum": "헤이그 마우리츠하위스 미술관",
+      "movement": "네덜란드 황금시대 회화",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/Meisje_met_de_parel.jpg/1280px-Meisje_met_de_parel.jpg",
+      "description": "어두운 배경 앞에서 고개를 돌려 이쪽을 바라보는 소녀를 그린 작품입니다. 실제 인물의 초상화라기보다 인상적인 얼굴과 의상을 연구한 그림(트로니)으로 알려져 있습니다.",
+      "point": "빛은 어느 방향에서 들어오나요? 진주와 눈동자의 반짝임을 찾아보세요."
+    },
+    {
+      "id": "impression-sunrise",
+      "title": "인상, 해돋이",
+      "artist": "클로드 모네",
+      "year": "1872",
+      "museum": "파리 마르모탕 모네 미술관",
+      "movement": "인상주의",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Claude_Monet%2C_Impression%2C_soleil_levant.jpg/1280px-Claude_Monet%2C_Impression%2C_soleil_levant.jpg",
+      "description": "프랑스 르아브르 항구의 아침 풍경을 빠른 붓질로 그린 작품입니다. 이 그림의 제목에서 '인상주의'라는 이름이 생겨났습니다.",
+      "point": "주황색 해와 그 반사광을 찾아보세요. 형태를 자세히 그리지 않았는데도 무엇이 느껴지나요?"
+    },
+    {
+      "id": "grande-jatte",
+      "title": "그랑드 자트 섬의 일요일 오후",
+      "artist": "조르주 쇠라",
+      "year": "1884~1886",
+      "museum": "시카고 미술관",
+      "movement": "신인상주의(점묘법)",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/A_Sunday_on_La_Grande_Jatte%2C_Georges_Seurat%2C_1884.jpg/1280px-A_Sunday_on_La_Grande_Jatte%2C_Georges_Seurat%2C_1884.jpg",
+      "description": "물감을 섞지 않고 작은 색 점을 나란히 찍어, 멀리서 볼 때 눈 안에서 색이 섞여 보이도록 그린 '점묘법' 작품입니다. 센강의 섬에서 휴일을 보내는 사람들을 담았습니다.",
+      "point": "작품 가까이 다가갔다가 멀어져 보세요. 화면의 디지털 픽셀과 점묘법은 어떤 점이 닮았나요?"
+    },
+    {
+      "id": "the-kiss",
+      "title": "키스",
+      "artist": "구스타프 클림트",
+      "year": "1907~1908",
+      "museum": "빈 벨베데레 궁전 미술관",
+      "movement": "빈 분리파(아르누보)",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/Gustav_Klimt_016.jpg/1280px-Gustav_Klimt_016.jpg",
+      "description": "금박을 사용해 화려하게 장식한 작품으로, 클림트의 '황금 시기'를 대표합니다. 두 인물의 옷에 서로 다른 무늬(네모와 동그라미)를 써서 대비를 주었습니다.",
+      "point": "두 인물의 옷 무늬를 비교해 보세요. 무늬의 모양은 각각 어떤 느낌을 주나요?"
+    }
+  ],
+  "student": []
+}
